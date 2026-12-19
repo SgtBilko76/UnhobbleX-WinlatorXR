@@ -23,7 +23,7 @@ This tool is a work in progress. So far I have been testing it on my Intel iGPU 
 4. Pick the setup action for each game, review the changes, and confirm. Setup backs up the original loader, adds a private PhysX runtime where needed, and enables PhysX effects if it can find the game's config.
 5. Make sure PhysX effects are enabled in the game, then hit **Play** or launch it normally. The panel connects automatically: **Ready to play** means the files are in place, and **Working** means parallel physics has been detected.
 
-UnhobbleX needs Windows, .NET Framework 4.x and Windows PowerShell. So far I've tested on Win10 and 11.
+UnhobbleX needs Windows and .NET Framework 4.x. This WinlatorXR fork needs no PowerShell: the Mirror's Edge and Borderlands 2 setup scripts are ported to C# ([tools/UnhobbleX/EnhancedSetup.cs](tools/UnhobbleX/EnhancedSetup.cs)); the Test scenes and Benchmarks tabs stay out because the scene-launcher tree is still PowerShell. So far I've tested on Win10 and 11.
 
 **Just installed the game?** You may need to start it once so it writes its settings, close it, then press **Rescan Games**. If the panel can't read the effects setting, check it in the game. Borderlands 2 needs PhysX Effects on Medium or High, Metro needs Advanced PhysX on, Mafia II needs APEX PhysX on Medium or High, and the Arkham games need PhysX on Normal or High.
 

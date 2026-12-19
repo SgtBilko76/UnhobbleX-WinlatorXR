@@ -1566,7 +1566,7 @@ namespace UnhobbleX
             StartPosition = FormStartPosition.CenterScreen; FormBorderStyle = FormBorderStyle.Sizable; MaximizeBox = true;
             ClientSize = new Size(980, 680);
             monitorPage.BackColor = gamesPage.BackColor = scenesPage.BackColor = BackColor;
-            pages.TabPages.AddRange(new[] { monitorPage, gamesPage, scenesPage, benchmarksPage, miniGamePage });
+            pages.TabPages.AddRange(new[] { monitorPage, gamesPage, miniGamePage });   // WinlatorXR build: the Test scenes and Benchmarks tabs need the PowerShell scene launcher, so they stay out
             Controls.Add(pages);
             pages.SelectedIndexChanged += delegate {
                 if (Disposing || IsDisposed) return;
@@ -2164,7 +2164,7 @@ namespace UnhobbleX
             benchmarksView.BusyChanged+=delegate {UpdateLaunchAvailability();};
             benchmarksPage.Controls.Add(benchmarksView);
             FormClosing+=delegate(object sender,FormClosingEventArgs e) {
-                if(benchmarksView.IsBusy && e.CloseReason==CloseReason.UserClosing){e.Cancel=true;pages.SelectedTab=benchmarksPage;MessageBox.Show("A benchmark is still running or restoring settings. You can stop recording, then wait for the scene launcher to finish before closing the panel.","Benchmark running",MessageBoxButtons.OK,MessageBoxIcon.Information);}
+                if(benchmarksView != null && benchmarksView.IsBusy && e.CloseReason==CloseReason.UserClosing){e.Cancel=true;pages.SelectedTab=benchmarksPage;MessageBox.Show("A benchmark is still running or restoring settings. You can stop recording, then wait for the scene launcher to finish before closing the panel.","Benchmark running",MessageBoxButtons.OK,MessageBoxIcon.Information);}
             };
             UpdateLaunchAvailability();
         }
@@ -2180,10 +2180,10 @@ namespace UnhobbleX
             if(benchmarksView!=null)benchmarksView.RefreshState();
             if(miniGameView!=null)miniGameView.RefreshState();
         }
-        public void ShowBenchmarks() {EnsureBenchmarks();pages.SelectedTab=benchmarksPage;}
+        public void ShowBenchmarks() { }   // WinlatorXR build: the Benchmarks tab needs the PowerShell scene launcher, so it stays out
         public void ShowGames() { EnsureGames(); if (pages.SelectedTab == gamesPage) gamesView.RefreshGames(); else pages.SelectedTab = gamesPage; }
-        public void ShowScenes() { EnsureScenes(); if (pages.SelectedTab == scenesPage) scenesView.RefreshGames(); else pages.SelectedTab = scenesPage; }
-        public void SelectScene(string game, string id, bool launch) { ShowScenes(); scenesView.SelectScene(game, id, launch && (gamesView == null || !gamesView.IsBusy)); }
+        public void ShowScenes() { }   // WinlatorXR build: the Test scenes tab needs the PowerShell scene launcher, so it stays out
+        public void SelectScene(string game, string id, bool launch) { }   // WinlatorXR build: scene launching stays out with the Test scenes tab
         int startupNavigationVersion;
         protected override void OnShown(EventArgs e)
         {

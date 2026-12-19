@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- WinlatorXR build helper: builds the same panel as build.bat (which uses the Framework csc) with the
+       .NET SDK on Linux, so the tool can be compiled and checked off-Windows. Same sources, same embedded
+       resources (LogicalNames match build.bat's /resource: entries). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>UnhobbleX</AssemblyName>
+    <ApplicationIcon>..\..\assets\branding\unhobblex.ico</ApplicationIcon>
+    <Deterministic>true</Deterministic>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <EmbeddedResource Include="..\..\assets\branding\unhobblex.ico" LogicalName="UnhobbleX.Icon" />
+    <EmbeddedResource Include="..\..\assets\audio\deep-glide-off.wav" LogicalName="UnhobbleX.Sound.off" />
+    <EmbeddedResource Include="..\..\assets\audio\deep-glide-exact.wav" LogicalName="UnhobbleX.Sound.exact" />
+    <EmbeddedResource Include="..\..\assets\audio\deep-glide-enhanced.wav" LogicalName="UnhobbleX.Sound.enhanced" />
+  </ItemGroup>
+</Project>

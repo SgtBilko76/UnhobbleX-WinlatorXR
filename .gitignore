@@ -70,3 +70,5 @@ physx-playground/
 UnhobbleX-data/
 # The release build's loader version (tools/release.py writes it in its own build tree)
 loader/par_release_version.h
+tools/UnhobbleX/bin/
+tools/UnhobbleX/obj/

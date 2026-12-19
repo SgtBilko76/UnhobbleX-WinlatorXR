@@ -192,18 +192,13 @@ namespace UnhobbleX
 
         static void RunEnhancedSetup(GameInfo game, bool remove, bool dryRun)
         {
-            string script = Path.Combine(Path.GetDirectoryName(LauncherScript()), game.Def.AppId == 17410 ? "ME_EnableEnhanced.ps1" : "BL2_EnableEnhanced.ps1");
-            var info = new ProcessStartInfo(PowerShellPath, "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File " + Quote(script) + " -GameDirectory " + Quote(game.Dir) + (remove ? " -Remove" : "") + (dryRun ? " -DryRun" : "")) {
-                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true
-            };
-            using (var p = Process.Start(info)) {
-                string output = p.StandardOutput.ReadToEnd(), error = p.StandardError.ReadToEnd();
-                p.WaitForExit();
-                // The script's own message is the first line PowerShell writes for an error; the "At line ..." position block after it is for us, not the player.
-                string first = null;
-                foreach (string line in error.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)) if (line.Trim().Length > 0) { first = line.Trim(); break; }
-                if (p.ExitCode != 0) throw new IOException(first ?? output.Trim());
+            // WinlatorXR build: the setup scripts are ported to C# (EnhancedSetup.cs), so no PowerShell is launched.
+            try
+            {
+                if (game.Def.AppId == 17410) EnhancedSetup.MeEnhanced(game.Dir, remove, dryRun);
+                else EnhancedSetup.Bl2Enhanced(game.Dir, remove, dryRun);
             }
+            catch (Exception ex) { throw new IOException(ex.Message); }
         }
 
         static string Quote(string value)
