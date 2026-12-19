@@ -122,6 +122,8 @@ tools/UnhobbleX/BenchmarkVideo.cs
 tools/UnhobbleX/Benchmarks.cs
 tools/UnhobbleX/Cores.cs
 tools/UnhobbleX/DataFolder.cs
+tools/UnhobbleX/EnhancedSetup.cs
+tools/UnhobbleX/UnhobbleX.csproj
 tools/UnhobbleX/Games.cs
 tools/UnhobbleX/LaunchGuard.cs
 tools/UnhobbleX/Modes.cs
